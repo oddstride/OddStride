@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101812">
+  <title>Minecraft-serverstatus</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", sans-serif;
+      background: #101812;
+      color: #f3f5ef;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(84, 139, 75, 0.2), transparent 55%),
+        #101812;
+    }
+
+    .kort {
+      width: min(100%, 620px);
+      padding: clamp(24px, 6vw, 48px);
+      border: 1px solid rgba(212, 232, 205, 0.12);
+      border-radius: 24px;
+      background: rgba(25, 35, 27, 0.94);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    .tillbaka {
+      display: inline-block;
+      margin-bottom: 34px;
+      color: #b7c8b3;
+      text-decoration: none;
+    }
+
+    .tillbaka:hover { color: #fff; }
+
+    .etikett {
+      margin: 0 0 10px;
+      color: #9ab891;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      letter-spacing: -0.045em;
+    }
+
+    .adress {
+      margin: 12px 0 28px;
+      color: #b7c1b4;
+      overflow-wrap: anywhere;
+    }
+
+    .beskrivning {
+      margin: -8px 0 24px;
+      padding: 18px;
+      border-left: 3px solid #70bd70;
+      border-radius: 0 12px 12px 0;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .beskrivning h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    .beskrivning p {
+      margin: 0;
+      color: #b7c1b4;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .statusruta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 82px;
+      margin-bottom: 18px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .prick {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #a4a99f;
+      box-shadow: 0 0 18px currentColor;
+      color: #a4a99f;
+    }
+
+    .prick.online { background: #68dc83; color: #68dc83; }
+    .prick.offline { background: #fa7373; color: #fa7373; }
+    .prick.kollar { animation: puls 1.2s ease-in-out infinite; }
+
+    @keyframes puls {
+      50% { opacity: 0.45; }
+    }
+
+    .statusrubrik {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .statusdetalj {
+      margin: 4px 0 0;
+      color: #aab4a7;
+      font-size: 0.92rem;
+    }
+
+    .spelare {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #c1c9be;
+    }
+
+    .spelare strong {
+      color: #f3f5ef;
+      font-size: 1.05rem;
+    }
+
+    .knappar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 11px;
+      background: #70bd70;
+      color: #102015;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #88d388; }
+    button:disabled { cursor: wait; opacity: 0.7; }
+
+    .uppdaterad {
+      color: #95a091;
+      font-size: 0.82rem;
+    }
+
+    .motd {
+      margin: 22px 0 0;
+      color: #adb9a8;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 430px) {
+      .knappar { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="kort">
+    <a class="tillbaka" href="index.html">← Till startsidan</a>
+    <p class="etikett">Minecraft-server</p>
+    <h1>Serverstatus</h1>
+    <p class="adress" id="adress">stamina-upcoming.tun.ply.gg</p>
+
+    <section class="beskrivning" aria-labelledby="beskrivning-rubrik">
+      <h2 id="beskrivning-rubrik">Om servern</h2>
+      <p>Välkommen till vår Survival-server! Börja från noll, samla resurser, utforska världen och bygg ditt eget hem. Spela i din egen takt och samarbeta med andra för att skapa en värld där det alltid finns något nytt att göra.</p>
+    </section>
+
+    <section class="statusruta" aria-live="polite" aria-atomic="true">
+      <span class="prick kollar" id="prick" aria-hidden="true"></span>
+      <div>
+        <p class="statusrubrik" id="status">Kontrollerar servern…</p>
+        <p class="statusdetalj" id="detalj">Hämtar aktuell status</p>
+      </div>
+    </section>
+
+    <div class="spelare">
+      <span>Spelare online</span>
+      <strong id="spelare">—</strong>
+    </div>
+    <div class="spelare">
+      <span>Minecraft-version</span>
+      <strong id="version">—</strong>
+    </div>
+
+    <div class="knappar">
+      <button id="uppdatera" type="button">Uppdatera status</button>
+      <span class="uppdaterad" id="uppdaterad">Uppdateras automatiskt var 30:e sekund</span>
+    </div>
+    <p class="motd" id="motd"></p>
+  </main>
+
+  <script>
+    const serveradress = 'stamina-upcoming.tun.ply.gg';
+    const api = 'https://api.mcsrvstat.us/3/';
+    const prick = document.getElementById('prick');
+    const status = document.getElementById('status');
+    const detalj = document.getElementById('detalj');
+    const spelare = document.getElementById('spelare');
+    const version = document.getElementById('version');
+    const uppdaterad = document.getElementById('uppdaterad');
+    const knapp = document.getElementById('uppdatera');
+    const motd = document.getElementById('motd');
+    let pagar = false;
+
+    async function hamtaStatus() {
+      if (pagar) return;
+      pagar = true;
+      knapp.disabled = true;
+      prick.className = 'prick kollar';
+      status.textContent = 'Kontrollerar servern…';
+      detalj.textContent = 'Hämtar aktuell status';
+      try {
+        const svar = await fetch(api + encodeURIComponent(serveradress), { cache: 'no-store' });
+        if (!svar.ok) throw new Error('Status-API svarade med HTTP ' + svar.status);
+        const data = await svar.json();
+
+        if (data.online) {
+          prick.className = 'prick online';
+          status.textContent = 'Servern är online';
+          detalj.textContent = data.hostname || serveradress;
+          spelare.textContent = data.players
+            ? data.players.online + ' / ' + data.players.max
+            : 'Okänt antal';
+          version.textContent = data.version || 'Okänd';
+          motd.textContent = data.motd && data.motd.clean
+            ? data.motd.clean.join(' ')
+            : '';
+        } else {
+          prick.className = 'prick offline';
+          status.textContent = 'Servern verkar vara offline';
+          detalj.textContent = data.hostname || serveradress;
+          spelare.textContent = '0';
+          version.textContent = '—';
+          motd.textContent = '';
+        }
+        uppdaterad.textContent = 'Senast kontrollerad ' +
+          new Intl.DateTimeFormat('sv-SE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
+      } catch (fel) {
+        prick.className = 'prick offline';
+        status.textContent = 'Kunde inte hämta status';
+        detalj.textContent = 'Kontrollera internetanslutningen och försök igen.';
+        spelare.textContent = '—';
+        version.textContent = '—';
+        motd.textContent = '';
+        uppdaterad.textContent = fel.message;
+      } finally {
+        pagar = false;
+        knapp.disabled = false;
+      }
+    }
+
+    knapp.addEventListener('click', hamtaStatus);
+    hamtaStatus();
+    window.setInterval(hamtaStatus, 30000);
+  </script>
+</body>
+</html>
