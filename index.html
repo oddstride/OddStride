@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Hemsida</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      overflow: hidden;
+      cursor: none;
+    }
+
+    /* Glödande ljuspunkt som följer musen */
+    .glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s;
+    }
+
+    /* Animerad muspekare */
+    .cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      transition: width 0.2s, height 0.2s, background 0.2s;
+    }
+
+    .cursor.stor {
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Svävande partiklar */
+    .partikel {
+      position: fixed;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      pointer-events: none;
+      z-index: 0;
+      animation: svav 8s ease-in-out infinite;
+    }
+
+    @keyframes svav {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.5; }
+      50% { transform: translateY(-40px) scale(1.3); opacity: 0.9; }
+    }
+
+    .kort {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 60px 80px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 2;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out, box-shadow 0.3s;
+    }
+
+    h1 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, #667eea, #f093fb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: #666;
+      font-size: 1.2rem;
+    }
+
+    /* Reglagepanel */
+    .panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 280px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+      cursor: auto;
+    }
+
+    .panel h2 {
+      font-size: 1rem;
+      color: #764ba2;
+      margin-bottom: 16px;
+    }
+
+    .rad {
+      margin-bottom: 16px;
+    }
+
+    .rad label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .rad input[type="range"] {
+      width: 100%;
+      accent-color: #764ba2;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" id="glow"></div>
+  <div class="cursor" id="cursor"></div>
+
+  <div class="kort" id="kort">
+    <h1>Hej! 👋</h1>
+    <p>hemsida till min vanilla minecraft-server</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:24px;">
+      <a href="minecraft.html" style="display:inline-block; padding:14px 28px; background:linear-gradient(135deg,#70bd70,#3b8f58); color:#fff; text-decoration:none; border-radius:12px; font-size:1.05rem; box-shadow:0 8px 24px rgba(59,143,88,0.4);">⛏️ Minecraft-serverstatus</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>⚙️ Reglage</h2>
+    <div class="rad">
+      <label>Textstorlek <span id="v-text">3rem</span></label>
+      <input type="range" id="s-text" min="1.5" max="6" step="0.1" value="3">
+    </div>
+    <div class="rad">
+      <label>Kortstorlek <span id="v-kort">100%</span></label>
+      <input type="range" id="s-kort" min="50" max="150" step="1" value="100">
+    </div>
+    <div class="rad">
+      <label>Hörn <span id="v-horn">24px</span></label>
+      <input type="range" id="s-horn" min="0" max="60" step="1" value="24">
+    </div>
+    <div class="rad">
+      <label>Tilt-styrka <span id="v-tilt">12°</span></label>
+      <input type="range" id="s-tilt" min="0" max="30" step="1" value="12">
+    </div>
+    <div class="rad">
+      <label>Partiklar <span id="v-part">20</span></label>
+      <input type="range" id="s-part" min="0" max="60" step="1" value="20">
+    </div>
+    <div class="rad">
+      <label>Färgton <span id="v-farg">135°</span></label>
+      <input type="range" id="s-farg" min="0" max="360" step="1" value="135">
+    </div>
+  </div>
+
+  <script>
+    const glow = document.getElementById('glow');
+    const cursor = document.getElementById('cursor');
+    const kort = document.getElementById('kort');
+    const h1 = document.querySelector('h1');
+    let tilt = 12;
+    let skal = 1;
+
+    // Ljuspunkt + muspekare följer musen
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+
+      // 3D-tilt på kortet
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      kort.style.transform = `scale(${skal}) rotateY(${x * tilt}deg) rotateX(${-y * tilt}deg)`;
+    });
+
+    // Stora pekare över kortet
+    kort.addEventListener('mouseenter', () => cursor.classList.add('stor'));
+    kort.addEventListener('mouseleave', () => {
+      cursor.classList.remove('stor');
+      kort.style.transform = `scale(${skal}) rotateY(0) rotateX(0)`;
+    });
+
+    // Skapa svävande partiklar
+    function skapaPartiklar(antal) {
+      document.querySelectorAll('.partikel').forEach(p => p.remove());
+      for (let i = 0; i < antal; i++) {
+        const p = document.createElement('div');
+        p.className = 'partikel';
+        const storlek = Math.random() * 12 + 4;
+        p.style.width = storlek + 'px';
+        p.style.height = storlek + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.top = Math.random() * 100 + 'vh';
+        p.style.animationDelay = Math.random() * 8 + 's';
+        p.style.animationDuration = (Math.random() * 6 + 6) + 's';
+        document.body.appendChild(p);
+      }
+    }
+    skapaPartiklar(20);
+
+    // Reglage
+    const bind = (id, uppdatera) => {
+      const s = document.getElementById('s-' + id);
+      const v = document.getElementById('v-' + id);
+      s.addEventListener('input', () => { uppdatera(s.value, v); });
+    };
+
+    bind('text', (val, v) => { h1.style.fontSize = val + 'rem'; v.textContent = val + 'rem'; });
+    bind('kort', (val, v) => { skal = val / 100; kort.style.transform = `scale(${skal})`; v.textContent = val + '%'; });
+    bind('horn', (val, v) => { kort.style.borderRadius = val + 'px'; v.textContent = val + 'px'; });
+    bind('tilt', (val, v) => { tilt = val; v.textContent = val + '°'; });
+    bind('part', (val, v) => { skapaPartiklar(val); v.textContent = val; });
+    bind('farg', (val, v) => {
+      document.body.style.background = `linear-gradient(${val}deg, #667eea 0%, #764ba2 50%, #f093fb 100%)`;
+      v.textContent = val + '°';
+    });
+  </script>
+</body>
+</html>
